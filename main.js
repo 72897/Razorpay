@@ -1,5 +1,5 @@
 import feather from 'feather-icons'
-import { settlement } from './fees.js'
+import { chargeFor, settlement } from './fees.js'
 
 feather.replace()
 
@@ -22,7 +22,7 @@ function showFees() {
   const { amount, rate, count } = Object.fromEntries(new FormData(form))
   const { fee, gst, net, monthly } = settlement(Number(amount), Number(rate), Number(count))
   result.replaceChildren(
-    ...[['Fee', fee], ['GST on fee', gst], ['You receive', net], ['Per month', monthly]].map(([label, value]) => {
+    ...[['Fee', fee], ['GST on fee', gst], ['You receive', net], ['Per month', monthly], [`Charge this to receive ${rupees.format(amount)}`, chargeFor(Number(amount), Number(rate))]].map(([label, value]) => {
       const box = document.createElement('div')
       const term = document.createElement('dt')
       const detail = document.createElement('dd')
