@@ -5,8 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
-    <script src="https://unpkg.com/feather-icons"></script>
-    <title>Razorpay</title>
+    <script type="module" src="/main.js"></script>
+    <title>Razorpay landing page clone</title>
+    <meta name="description" content="A practice clone of the Razorpay landing page with a payment fee calculator. Not affiliated with Razorpay.">
 
         <!-- google font -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,7 +49,7 @@
   <div class="overflow-x-hidden relative w-full">
        <!--Navbar-->
     <nav class="bg-deepBlue">
-      <div class="relative w-[1080px] mx-auto flex items-center justify-between ">
+      <div class="relative w-11/12 max-w-[1080px] mx-auto flex items-center justify-between ">
 
           <!-- logo -->
           <a href="/" class="cursor-pointer py-7 pr-7">
@@ -58,59 +59,59 @@
               height="30px"/>
           </a>
 
-          <ul class="flex space-x-6">
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Payments</a>
+          <ul id="menu" class="flex max-lg:hidden max-lg:absolute max-lg:top-full max-lg:inset-x-0 max-lg:z-30 max-lg:flex-col max-lg:bg-deepBlue max-lg:p-4 lg:space-x-6">
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#payments">Payments</a>
 
               <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
               transition-all duration-200" ></div>
               </li>
 
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Banking</a>
-
-              <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
-              transition-all duration-200" ></div>
-              </li>
-
-
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Corporate Card</a>
-
-              </li>
-
-
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Payroll</a>
-
-              </li>
-
-
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Resources</a>
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#banking">Banking</a>
 
               <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
               transition-all duration-200" ></div>
               </li>
 
 
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Support</a>
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#banking">Corporate Card</a>
+
+              </li>
+
+
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#banking">Payroll</a>
+
+              </li>
+
+
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#footer">Resources</a>
+
+              <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
+              transition-all duration-200" ></div>
+              </li>
+
+
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#footer">Support</a>
 
               <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
               transition-all duration-200" ></div>
               </li>
               
 
-              <li class="text-white font-mullish py-7 hover:text-lightBlue cursor-pointer
-               transition-all duration-200 relative group hidden lg:block">
-              <a href="#">Pricing</a>
+              <li class="text-white font-mullish py-3 lg:py-7 hover:text-lightBlue cursor-pointer
+               transition-all duration-200 relative group">
+              <a href="#fees">Pricing</a>
 
               <div class="absolute bottom-0 w-full h-1 bg-lightBlue hidden group-hover:block
               transition-all duration-200" ></div>
@@ -118,6 +119,8 @@
           </ul>
 
           <div class="flex space-x-6">
+              <button id="menu-button" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"
+              class="lg:hidden order-last text-white"><i data-feather="menu"></i></button>
               <img
                   src="./Images/india-flag.svg"
                   width="28px"
@@ -125,8 +128,8 @@
                   class="hidden lg:block"
                   />
               <button class="py-3 px-5 font-mullish text-white border-lightBlue border
-              rounded-sm text-sm  font-bold">Log in</button>
-              <button class="py-3 px-4 font-mullish rounded-sm text-sm font-bold
+              rounded-xs text-sm  font-bold">Log in</button>
+              <button class="py-3 px-4 font-mullish rounded-xs text-sm font-bold
               bg-white text-lightBlue300 border transition-all duration-200
               hover:text-lightBlue500 hidden lg:flex">Sign Up
               <svg
@@ -149,7 +152,7 @@
   <section
   class="relative bg-deepBlue">
 
-  <div class="w-10/12 max-w-[1080px] flex sm:flex-col lg:flex-row justify-between items-center mx-auto ">
+  <div class="w-10/12 max-w-[1080px] flex flex-col lg:flex-row gap-10 justify-between items-center mx-auto ">
       <!--left part-->
       <div class="space-y-8">
           <h1 class="font-mullish font-bold text-[40px] leading-[1.2] text-white">Power your finance, grow your business</h1>
@@ -176,17 +179,36 @@
 
   </section>
 
+  <!--fee calculator-->
+  <section id="fees" class="relative z-10 w-11/12 max-w-[1080px] mx-auto mt-40 p-6 md:p-10 bg-white border rounded-md font-mullish">
+      <h2 class="text-2xl font-extrabold">What will you receive?</h2>
+      <p class="mt-2 text-grayText">Enter a payment to see the gateway fee, the GST on it and the amount that reaches your bank.</p>
+      <form id="fee-form" class="mt-6 grid gap-4 md:grid-cols-3">
+          <label class="text-sm font-bold">Payment amount (₹)
+              <input name="amount" type="number" min="1" max="10000000" step="0.01" value="1000" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+          <label class="text-sm font-bold">Gateway fee (%)
+              <input name="rate" type="number" min="0" max="10" step="0.01" value="2" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+          <label class="text-sm font-bold">Payments per month
+              <input name="count" type="number" min="1" max="1000000" step="1" value="100" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+      </form>
+      <dl id="fee-result" aria-live="polite" class="mt-6 grid gap-4 grid-cols-2 md:grid-cols-4"></dl>
+      <p class="mt-4 text-sm text-grayText">An example, not a quote. GST of 18% is charged on the fee, not on the payment.</p>
+  </section>
+
   <!--feature section - 1-->
-  <section class="relative mt-[190px] overflow-hidden">
+  <section id="payments" class="relative mt-24 overflow-hidden">
       <img src="./Images/feature-section1-dottedrows.png" alt="" loading="lazy" 
       width="233"
       height="167"
-      class="absolute -top-[8rem] left-[10rem] inline-block -z-10">
+      class="absolute -top-32 left-40 inline-block -z-10">
 
       <img src="./Images/feature-section1-dottedrows.png" alt="" loading="lazy"
       width="233"
       height="167"
-      class="absolute top-[3rem] right-0 inline-block rotate-180">
+      class="absolute top-12 right-0 inline-block rotate-180">
 
       <div class="relative w-11/12 max-w-[1080px] mx-auto pt-4">
           <!--heading-->
@@ -259,9 +281,9 @@
 
           <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
               <!--Box1-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -269,7 +291,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -289,7 +311,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -313,9 +335,9 @@
   
               </div>
               <!--Box2-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -323,7 +345,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -343,7 +365,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -367,9 +389,9 @@
   
               </div>
               <!--Box3-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -377,7 +399,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -397,7 +419,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -421,9 +443,9 @@
   
               </div>
               <!--Box4-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -431,7 +453,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -451,7 +473,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -475,9 +497,9 @@
   
               </div>
               <!--Box5-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -485,7 +507,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -505,7 +527,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -529,9 +551,9 @@
   
               </div>
               <!--Box6-->
-              <div class="w-full min-h-[15rem] relative cursor-pointer">
+              <div class="w-full min-h-60 relative cursor-pointer">
                   <img src="./Images/payment-link-icon.svg" alt=""
-                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[8]
+                  class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-8
                   transition-all duration-200">
                   
                   <!--box shape-->
@@ -539,7 +561,7 @@
                       viewBox="0 0 349.32501220703125 225"
                       xmlns="http://www.w3.org/2000/svg"
                       preserveAspectRatio="none"
-                      class="stroke-1 stroke-[#818597] h-full w-full absolute z-[9] transition-all duration-200"
+                      class="stroke-1 stroke-grayText h-full w-full absolute z-9 transition-all duration-200"
                       style="stroke-opacity: 0.15"
                        >
                 <path
@@ -559,7 +581,7 @@
                   </svg>
   
                   <!--box -content -->
-                  <div class="z-[100] absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
+                  <div class="z-100 absolute w-full h-full flex flex-col justify-between pl-5 py-6 pr-8">
                       <!--text part-->
                       <div>
                           <h3 class="font-mullish font-bold text-deepBlueHead leading-[1.2] text-[1.375rem]">Payment Links</h3>
@@ -591,8 +613,8 @@
   </section>
 
   <!-- feature section 2-->
-  <section
-  class="bg-[url(./Images/feature-section-2BG.svg)] bg-no-repeat bg-cover pb-[500px] mt-14 pt-[20rem]">
+  <section id="banking"
+  class="bg-[url(./Images/feature-section-2BG.svg)] bg-no-repeat bg-cover pb-[500px] mt-14 pt-80">
      
   <div
   class="w-10/12 max-w-[1080px]  mx-auto relative pt-4 ">
@@ -606,11 +628,11 @@
           <div class="w-full min-h[440px] flex flex-col relative">
               <img src="./Images/x-flame-1.png" alt=""
               loading="lazy"
-              class="absolute -top-[142px] -left-[140px] w-[200px]">
+              class="absolute top-[-142px] left-[-140px] w-[200px]">
               
               <img src="./Images/x-flame-2.png" alt=""
               loading="lazy"
-              class="absolute top-[150px] -right-[180px] w-[200px]">
+              class="absolute top-[150px] right-[-180px] w-[200px]">
 
               <!--content box-->
               <div class="relative w-full bg-[#181c2e] p-10 py-12 border border-slate-700 z-20 rounded-md ">
@@ -653,13 +675,13 @@
                            font-mullish font-bold hover:bg-lightBlue500 transition-all duration-200
                            self-stretch md:w-fit">
                               Sign Up
-                              <div class="w-12 h-[60px] bg-greenLight absolute right-6 skew-x-[20deg] 
+                              <div class="w-12 h-[60px] bg-greenLight absolute right-6 skew-x-20 
                               flex justify-center items-center">
                                   <!--arrow-->
                                   <svg
                                   viewBox="0 0 24 24"
                                   focusable="false"
-                                  class="w-[20px] h-[20px] -skew-x-[20deg] "
+                                  class="w-[20px] h-[20px] skew-x-[-20deg] "
                                 >
                                   <path
                                     fill="currentColor"
@@ -690,19 +712,19 @@
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full gap-4 my-14">
                   <!--box1-->
                   <div
-                  class="w-full min-h-[15rem] relative cursor-pointer featureCard2"
+                  class="w-full min-h-60 relative cursor-pointer featureCard2"
                 >
                   <!-- box icon -->
                   <img
                     src="Images/current-icon.svg"
-                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[80] featureCardIcon transition-all duration-200"
+                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-80 featureCardIcon transition-all duration-200"
                   />
                   <!-- box shape -->
                   <svg
                     viewBox="0 0 349.32501220703125 225"
                     xmlns="http://www.w3.org/2000/svg"
                     preserveAspectRatio="none"
-                    class="stroke-1 stroke-[#525a76] h-full w-full absolute z-[90] featureCardSVG transition-all duration-200"
+                    class="stroke-1 stroke-gray2 h-full w-full absolute z-90 featureCardSVG transition-all duration-200"
                     style="stroke-opacity: 0.8"
                   >
                     <path
@@ -722,7 +744,7 @@
                   </svg>
                   <!-- box content -->
                   <div
-                    class="z-[1000] absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
+                    class="z-1000 absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
                   >
                     <div>
                       <h3
@@ -750,19 +772,19 @@
                   </div>
                   <!--box2-->
                   <div
-                  class="w-full min-h-[15rem] relative cursor-pointer featureCard2"
+                  class="w-full min-h-60 relative cursor-pointer featureCard2"
                 >
                   <!-- box icon -->
                   <img
                     src="Images/current-icon.svg"
-                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[80] featureCardIcon transition-all duration-200"
+                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-80 featureCardIcon transition-all duration-200"
                   />
                   <!-- box shape -->
                   <svg
                     viewBox="0 0 349.32501220703125 225"
                     xmlns="http://www.w3.org/2000/svg"
                     preserveAspectRatio="none"
-                    class="stroke-1 stroke-[#525a76] h-full w-full absolute z-[90] featureCardSVG transition-all duration-200"
+                    class="stroke-1 stroke-gray2 h-full w-full absolute z-90 featureCardSVG transition-all duration-200"
                     style="stroke-opacity: 0.8"
                   >
                     <path
@@ -782,7 +804,7 @@
                   </svg>
                   <!-- box content -->
                   <div
-                    class="z-[1000] absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
+                    class="z-1000 absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
                   >
                     <div>
                       <h3
@@ -810,19 +832,19 @@
                   </div>
                   <!--box3-->
                   <div
-                  class="w-full min-h-[15rem] relative cursor-pointer featureCard2"
+                  class="w-full min-h-60 relative cursor-pointer featureCard2"
                 >
                   <!-- box icon -->
                   <img
                     src="Images/current-icon.svg"
-                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-[80] featureCardIcon transition-all duration-200"
+                    class="bg-lightBlue absolute right-3 top-3 w-12 h-12 rounded-full z-80 featureCardIcon transition-all duration-200"
                   />
                   <!-- box shape -->
                   <svg
                     viewBox="0 0 349.32501220703125 225"
                     xmlns="http://www.w3.org/2000/svg"
                     preserveAspectRatio="none"
-                    class="stroke-1 stroke-[#525a76] h-full w-full absolute z-[90] featureCardSVG transition-all duration-200"
+                    class="stroke-1 stroke-gray2 h-full w-full absolute z-90 featureCardSVG transition-all duration-200"
                     style="stroke-opacity: 0.8"
                   >
                     <path
@@ -842,7 +864,7 @@
                   </svg>
                   <!-- box content -->
                   <div
-                    class="z-[1000] absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
+                    class="z-1000 absolute h-full w-full pl-5 py-6 pr-8 flex flex-col justify-between featureCardBox"
                   >
                     <div>
                       <h3
@@ -883,13 +905,13 @@
                           justify-start text-white py-[14px] px-[18px] md:pr-[90px] rounded-md
                            font-mullish font-bold hover:bg-lightBlue500 transition-all duration-200">
                               Check out the demo
-                              <div class="w-12 h-[60px] bg-greenLight absolute right-6 skew-x-[20deg] 
+                              <div class="w-12 h-[60px] bg-greenLight absolute right-6 skew-x-20 
                               flex justify-center items-center">
                                   <!--arrow-->
                                   <svg
                                   viewBox="0 0 24 24"
                                   focusable="false"
-                                  class="w-[20px] h-[20px] -skew-x-[20deg] "
+                                  class="w-[20px] h-[20px] skew-x-[-20deg] "
                                 >
                                   <path
                                     fill="currentColor"
@@ -910,15 +932,15 @@
   <section class="bg-white relative">
       <div class="relative w-11/12 max-w-[1080px] mx-auto pt-4">
           <img src="./Images/feature-section1-dottedrows.png" alt=""
-          class="absolute w-[233px] left-[300px] -top-[6rem] z-10">
+          class="absolute w-[233px] left-[300px] -top-24 z-10">
           <img src="./Images/feature-section1-dottedrows.png" alt=""
-          class="absolute w-[233px] -right-[3.5rem] -top-[6rem] z-10" >
+          class="absolute w-[233px] -right-14 -top-24 z-10" >
 
-          <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-4 relative z-[100]">
+          <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-4 relative z-100">
               <!--item 1-->
               <div class="relative flex items-center z-0">
                   <h2
-                  class="text-deepBlueHead font-mullish font-extrabold text-4xl leading-[3.375rem]"
+                  class="text-deepBlueHead font-mullish font-extrabold text-4xl leading-13.5"
                   >New in the
                       <span class="text-lightBlue500">
                           Razorpay
@@ -1052,7 +1074,7 @@
           >Empower your business with all the right tools to accept online payments and provide the best customer experience</p>
 
           <!--grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[2rem] mt-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
               <!--card1-->
               <div>
                   <img src="./Images/instant-activation-icon.svg" alt=""
@@ -1116,7 +1138,7 @@
 
   <!--join razorpay section-->
 
-  <section class="bg-[#f5f8fe] relative pt-40 pb-12 -mt-[200px] -z-[100]">
+  <section class="bg-[#f5f8fe] relative pt-40 pb-12 mt-[-200px] z-[-100]">
 
     <div class="w-11/12 max-w-[1080px] mx-auto relative flex flex-col md:flex-row">
 
@@ -1156,7 +1178,7 @@
     <div class="w-11/12 max-w-[1300px] mx-auto relative py-20">
 
       <img src="./Images/feature-section1-dottedrows.png" alt=""
-      class="absolute w-[200px] top-[8rem] left-[2rem] -z-10">
+      class="absolute w-[200px] top-32 left-8 -z-10">
 
       <h2 class="font-mullish font-extrabold text-2xl text-deepBlueHead text-center">An Experience
         <br>People Love to Talk About</h2>
@@ -1189,7 +1211,7 @@
 
 
     <!-- main content -->
-    <div class="flex flex-col xl:flex-row max-w-[960px] items-center mx-auto my-20 space-x-[10rem]">
+    <div class="flex flex-col xl:flex-row max-w-[960px] items-center mx-auto my-20 space-x-40">
       <!--left image -->
       <img src="./Images/testimonial.jpg" alt=""
       height="320px"
@@ -1269,7 +1291,7 @@
 
         <button
         class="min-w-[32px] font-mullish text-sm font-bold bg-white text-lightBlue300 border flex
-        rounded-sm items-center hover:text-lightBlue500 transition-all duration-200 py-3 px-4 place-self-start">
+        rounded-xs items-center hover:text-lightBlue500 transition-all duration-200 py-3 px-4 place-self-start">
           Sign Up
           <svg
           viewBox="0 0 24 24"
@@ -1297,9 +1319,9 @@
   </div>
    
     <!-- --------------------------------Footer-------------------------------- -->
-    <footer
+    <footer id="footer"
     style="background: linear-gradient(to right, #eef9fe, #edf7ff)"
-    class="-mt-[400px] md:-mt-[300px]"
+    class="mt-[-400px] md:mt-[-300px]"
   >
     <div
       class="w-10/12 pt-[400px] pb-10 md:pt-[350px] md:my-0 md:w-11/12 max-w-[1080px] mx-auto flex flex-col space-y-6 lg:space-y-0 lg:space-x-4 lg:flex-row justify-between"
@@ -1345,10 +1367,10 @@
         <form class="relative bg-white w-[260px] mt-2 mb-4">
           <input
             placeholder="Your email address"
-            class="pr-16 font-mullish border-gray-300 outline-lightBlue focus:outline-lightBlue placeholder:text-sm py-2 px-4 border rounded-sm transition-all duration-200"
+            class="pr-16 font-mullish border-gray-300 outline-lightBlue focus:outline-lightBlue placeholder:text-sm py-2 px-4 border rounded-xs transition-all duration-200"
           />
           <button
-            class="h-[90%] bg-white absolute right-[1.5px] top-1/2 -translate-y-1/2 z-10 font-mullish text-sm font-bold text-lightBlue300 flex rounded-sm items-center hover:text-lightBlue500 transition-all duration-200"
+            class="h-[90%] bg-white absolute right-[1.5px] top-1/2 -translate-y-1/2 z-10 font-mullish text-sm font-bold text-lightBlue300 flex rounded-xs items-center hover:text-lightBlue500 transition-all duration-200"
           >
             Subscribe
             <svg
@@ -1433,7 +1455,7 @@
                 >
                   View Live Demo
                   <span
-                    class="text-white font-mullish uppercase bg-green-500 rounded-sm text-xs font-bold p-1"
+                    class="text-white font-mullish uppercase bg-green-500 rounded-xs text-xs font-bold p-1"
                     >New</span
                   >
                 </a>
@@ -1494,7 +1516,7 @@
                 >
                   PrePay CoD
                   <span
-                    class="text-white font-mullish uppercase bg-green-500 rounded-sm text-xs font-bold p-1"
+                    class="text-white font-mullish uppercase bg-green-500 rounded-xs text-xs font-bold p-1"
                     >New</span
                   >
                 </a>
@@ -1784,7 +1806,7 @@
                 >
                   GST Number Search
                   <span
-                    class="text-white font-mullish uppercase bg-green-500 rounded-sm text-xs font-bold p-1"
+                    class="text-white font-mullish uppercase bg-green-500 rounded-xs text-xs font-bold p-1"
                     >New</span
                   >
                 </a>
@@ -1812,7 +1834,7 @@
                   class="font-mullish relative font-medium text-lightBlue500 hover:text-grayBlue transition-all duration-200"
                   >Careers
                   <span
-                    class="text-white font-mullish bg-green-500 rounded-sm text-xs font-bold p-1"
+                    class="text-white font-mullish bg-green-500 rounded-xs text-xs font-bold p-1"
                     >We're hiring!</span
                   >
                 </a>
@@ -1970,8 +1992,5 @@
   </footer>
 
 
-    <script>
-        feather.replace()
-    </script>
 </body>
 </html>
