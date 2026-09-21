@@ -198,6 +198,31 @@
       <p class="mt-4 text-sm text-grayText">An example, not a quote. GST of 18% is charged on the fee, not on the payment.</p>
   </section>
 
+  <!--emi calculator-->
+  <section id="emi" class="relative z-10 w-11/12 max-w-[1080px] mx-auto mt-10 p-6 md:p-10 bg-white border rounded-md font-mullish">
+      <h2 class="text-2xl font-extrabold">What does an EMI cost?</h2>
+      <p class="mt-2 text-grayText">Show a customer the monthly payment and the interest before they choose to pay in parts.</p>
+      <form id="emi-form" class="mt-6 grid gap-4 md:grid-cols-3">
+          <label class="text-sm font-bold">Price (₹)
+              <input name="amount" type="number" min="1" max="10000000" step="0.01" value="30000" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+          <label class="text-sm font-bold">Interest per year (%)
+              <input name="rate" type="number" min="0" max="60" step="0.01" value="14" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+          <label class="text-sm font-bold">Months
+              <input name="months" type="number" min="1" max="60" step="1" value="6" required class="mt-1 w-full border rounded-md p-3 font-normal">
+          </label>
+      </form>
+      <p id="emi-result" aria-live="polite" class="mt-6 text-xl font-extrabold"></p>
+      <details class="mt-4">
+          <summary class="cursor-pointer font-bold">Month by month</summary>
+          <table class="mt-2 w-full text-right">
+              <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Left</th></tr></thead>
+              <tbody id="emi-rows"></tbody>
+          </table>
+      </details>
+  </section>
+
   <!--feature section - 1-->
   <section id="payments" class="relative mt-24 overflow-hidden">
       <img src="./Images/feature-section1-dottedrows.png" alt="" loading="lazy" 

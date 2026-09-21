@@ -16,6 +16,7 @@ This is a front-end practice project, not the real Razorpay. The calculator is a
 
 - Landing page with a phone menu
 - Calculator for fee, GST and payout, for one payment or many
+- EMI calculator with a month by month plan
 - The amount to charge when a fixed sum has to arrive
 
 ## Built with

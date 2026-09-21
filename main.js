@@ -1,4 +1,5 @@
 import feather from 'feather-icons'
+import { emiPlan } from './emi.js'
 import { chargeFor, settlement } from './fees.js'
 
 feather.replace()
@@ -38,3 +39,25 @@ function showFees() {
 form.addEventListener('input', showFees)
 form.addEventListener('submit', (event) => event.preventDefault())
 showFees()
+
+const emiForm = document.getElementById('emi-form')
+
+function showEmi() {
+  const { amount, rate, months } = Object.fromEntries(new FormData(emiForm))
+  const plan = emiForm.checkValidity() ? emiPlan(Number(amount), Number(rate), Number(months)) : null
+  document.getElementById('emi-result').textContent = plan
+    ? `${rupees.format(plan.instalment)} a month, ${rupees.format(plan.interest)} interest in total`
+    : 'Enter a valid price, interest and number of months.'
+  document.getElementById('emi-rows').replaceChildren(
+    ...(plan?.rows ?? []).map((row) => {
+      const line = document.createElement('tr')
+      for (const text of [row.month, ...[row.payment, row.interest, row.balance].map((value) => rupees.format(value))]) {
+        line.insertCell().textContent = text
+      }
+      return line
+    }),
+  )
+}
+emiForm.addEventListener('input', showEmi)
+emiForm.addEventListener('submit', (event) => event.preventDefault())
+showEmi()
